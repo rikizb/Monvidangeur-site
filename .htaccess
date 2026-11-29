@@ -83,6 +83,9 @@ ExpiresByType text/javascript "access plus 1 hour"
 ExpiresByType application/javascript "access plus 1 hour"
 ExpiresByType application/json "access plus 1 hour"
 ExpiresByType application/pdf "access plus 1 day"
+#    Police (assets/fonts/public-sans-sub.woff2, fichier non versionné mais modifié très rarement) : 30 jours.
+#    Si la police change un jour : changer aussi son nom de fichier (preload de base.njk et @font-face de base.css).
+ExpiresByType font/woff2 "access plus 30 days"
 </IfModule>
 <IfModule mod_headers.c>
 <FilesMatch "\.html$">
@@ -100,6 +103,10 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 AddDefaultCharset UTF-8
 <IfModule mod_mime.c>
 AddCharset UTF-8 .js .json .xml .txt .css
+</IfModule>
+#    Police woff2 : le mime.types d'OVH ne connaît pas .woff2 (constaté le 29/11/2026 : réponse 200 SANS Content-Type) → type déclaré ici (RFC 8081).
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
 </IfModule>
 #    Page 404 (ErrorDocument) compressée : le filtre par type (bloc 3) ne s'applique pas toujours aux réponses d'erreur.
 <IfModule mod_deflate.c>

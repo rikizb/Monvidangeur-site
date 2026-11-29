@@ -1,0 +1,82 @@
+(function () {
+  var bloc = document.querySelector(".recherche-commune");
+  if (!bloc || !window.fetch) return;
+  var form = bloc.querySelector("form"), q = document.getElementById("rc-q");
+  var statut = document.getElementById("rc-statut"), res = document.getElementById("rc-res");
+  var data = null, attente = null, minuterie = null, MAX = 10;
+  bloc.hidden = false;
+  function cle(s) {
+    s = String(s || "").replace(/[\u2019]/g, "'").replace(/\u0153/gi, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    s = s.replace(/[^a-z0-9]+/g, " ").trim();
+    return s.replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte");
+  }
+  function charger() {
+    if (!attente) attente = fetch("/data/recherche-communes.json").then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (j) {
+      j.c.forEach(function (c) { c.k = cle(c[0]); });
+      data = j; return j;
+    });
+    return attente;
+  }
+  function el(tag, texte, attrs) {
+    var e = document.createElement(tag);
+    if (texte) e.textContent = texte;
+    for (var a in attrs || {}) e.setAttribute(a, attrs[a]);
+    return e;
+  }
+  function lien(href, texte) { return el("a", texte, { href: href }); }
+  function chercher(v) {
+    var k = cle(v), chiffres = /^\d+$/.test(k.replace(/ /g, "")), out = [];
+    if (chiffres) {
+      k = k.replace(/ /g, "");
+      data.c.forEach(function (c) { if (c[5] < 0 && c[2].split(" ").some(function (p) { return p.indexOf(k) === 0; })) out.push([c[2].indexOf(k) === 0 ? 0 : 1, c]); });
+    } else {
+      data.c.forEach(function (c) {
+        var s = c.k === k ? 0 : c.k.indexOf(k) === 0 ? 1 : (" " + c.k).indexOf(" " + k) >= 0 ? 2 : c.k.indexOf(k) >= 0 ? 3 : -1;
+        if (s >= 0) out.push([s + (c[5] >= 0 ? 0.5 : 0), c]);
+      });
+    }
+    out.sort(function (a, b) { return a[0] - b[0] || (a[1].k < b[1].k ? -1 : a[1].k > b[1].k ? 1 : 0); });
+    return { chiffres: chiffres, k: k, liste: out.map(function (x) { return x[1]; }) };
+  }
+  function ligne(c) {
+    var li = el("li"), p = c[5] >= 0 ? data.c[c[5]] : c, d = data.deps[c[1]];
+    li.appendChild(el("strong", c[0]));
+    li.appendChild(document.createTextNode(" (" + (c[5] >= 0 ? "commune déléguée ou associée, rattachée à " + p[0] + ", " : "") + c[2].split(" ").join(", ") + ", " + d.nom + ") : "));
+    if (p[3]) li.appendChild(lien(p[3], "vidange de fosse septique à " + p[0]));
+    else {
+      if (p[4] >= 0) {
+        li.appendChild(lien(data.spanc[p[4]][1], "SPANC : " + data.spanc[p[4]][0]));
+        li.appendChild(document.createTextNode(" · "));
+      }
+      li.appendChild(lien(d.vid, "vidangeurs agréés " + d.de));
+    }
+    return li;
+  }
+  function afficher(soumis) {
+    var v = q.value.trim();
+    res.textContent = "";
+    if (cle(v).length < 2) { statut.textContent = soumis ? "Saisissez au moins 2 caractères : nom de la commune ou code postal." : ""; return; }
+    charger().then(function () {
+      if (q.value.trim() !== v) return;
+      var r = chercher(v), n = r.liste.length;
+      if (!n) {
+        statut.textContent = r.chiffres && r.k.length === 5 && !/^(60|27|80)/.test(r.k)
+          ? "Ce code postal n'est pas dans l'Oise, l'Eure ou la Somme, les trois départements couverts par ce site."
+          : "Aucune commune de l'Oise, de l'Eure ou de la Somme ne correspond à « " + v + " ». Vérifiez l'orthographe ou saisissez le code postal.";
+        return;
+      }
+      statut.textContent = n + (n > 1 ? " communes trouvées" : " commune trouvée") + (n > MAX ? " ; les " + MAX + " premières sont affichées, précisez la saisie." : ".");
+      var ul = el("ul", "", { "class": "liens" });
+      r.liste.slice(0, MAX).forEach(function (c) { ul.appendChild(ligne(c)); });
+      res.appendChild(ul);
+    }).catch(function () {
+      statut.textContent = "La recherche est indisponible pour le moment.";
+    });
+  }
+  q.addEventListener("focus", function () { charger().catch(function () {}); }, { once: true });
+  q.addEventListener("input", function () { clearTimeout(minuterie); minuterie = setTimeout(function () { afficher(false); }, 200); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(minuterie); afficher(true); });
+})();

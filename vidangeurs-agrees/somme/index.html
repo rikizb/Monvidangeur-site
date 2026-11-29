@@ -51,6 +51,17 @@ h1,h2,h3{color:var(--n);line-height:1.15;letter-spacing:-.015em}h1{font-size:cla
 <h1>Vidangeurs agréés : Somme (80)</h1>
 <p class="bref">En bref : liste des vidangeurs agréés publiée par la préfecture de la Somme, mise à jour le 25/06/2026. 35 entreprises de la liste préfectorale sont affichées ; toutes ont un agrément en cours d&#39;après l&#39;échéance publiée. 2 entreprises dont l&#39;échéance est dépassée ne sont pas affichées. Mon Vidangeur ne met pas en relation avec des entreprises et ne perçoit aucune commission : cette page indique où trouver les listes officielles et qui contacter.</p>
 <p>Le tableau reprend les entreprises affichées de cette liste, par ordre alphabétique, avec le nom écrit par la préfecture, la commune et le numéro d'agrément. Il ne classe pas les entreprises. Pour savoir à quoi sert l'agrément, voir <a href="/vidange-fosse-septique/">la vidange de fosse septique</a> ; pour <a href="/guides/reconnaitre-vidangeur-agree-bordereau/">vérifier un numéro d'agrément et un bordereau</a>, notre guide.</p>
+<section class="recherche-commune" aria-labelledby="rc-titre" hidden>
+<h2 id="rc-titre">Trouver la page de votre commune</h2>
+<form class="rc-form" role="search" aria-labelledby="rc-titre">
+<label for="rc-q">Commune ou code postal (Oise, Eure, Somme)</label>
+<input id="rc-q" type="search" autocomplete="off" spellcheck="false" placeholder="ex. Beauvais ou 60000" aria-describedby="rc-aide">
+<p><button type="submit">Rechercher</button></p>
+</form>
+<p id="rc-aide">La recherche se fait dans votre navigateur : rien n'est envoyé ni enregistré.</p>
+<p id="rc-statut" role="status"></p>
+<div id="rc-res"></div>
+</section>
 <div class="table-wrap" role="region" aria-label="Tableau 1 (défilement horizontal possible)" tabindex="0"><table>
 <caption>Vidangeurs agréés de la liste préfectorale, Somme (80) : 35 entreprises affichées</caption>
 <thead><tr><th scope="col">Entreprise</th><th scope="col">Commune</th><th scope="col">N° d'agrément</th><th scope="col">Échéance de l'agrément</th></tr></thead>
@@ -127,5 +138,6 @@ h1,h2,h3{color:var(--n);line-height:1.15;letter-spacing:-.015em}h1{font-size:cla
 <nav id="menu" aria-label="Menu (pied de page)"><a href="/">Accueil</a> <a href="/vidange-fosse-septique/">Vidange</a> <a href="/controle-spanc/">Contrôle SPANC</a> <a href="/guides/">Guides</a> <a href="/urgence/">Urgence</a></nav>
 </div></footer>
 <script src="/assets/mesure.js" data-matomo="https://stats.monvidangeur.fr/" data-site="1" defer></script>
+<script src="/assets/recherche-commune.js" defer></script>
 </body>
 </html>

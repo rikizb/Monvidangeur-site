@@ -1,4 +1,4 @@
-import { chercher, resoudreCommune, etatSpanc, etatTarif, validite, blocIssue, indexer, isoVersDate, mailGenerique } from "./simulateur-logique.js";
+import { normaliser, chercher, resoudreCommune, etatSpanc, etatTarif, validite, blocIssue, indexer, isoVersDate, mailGenerique } from "./simulateur-logique.js";
 
 const racine = document.getElementById("simulateur-vente");
 const CFG = JSON.parse(document.getElementById("simulateur-config").textContent);
@@ -63,6 +63,17 @@ function choisir(c) {
   const ev = evaluerCourant();
   suivre("simu_commune_choisie", { dep: r.commune.dep, etat_spanc: ev.es, etat_tarif: ev.et.etat, drapeaux_tarif: ev.et.drapeaux, commune_deleguee: !!r.deleguee });
   rendre();
+}
+
+function preremplir() {
+  let v = null;
+  try { v = window.sessionStorage.getItem("mv-commune"); } catch (e) { return; }
+  const champ = q("#simu-commune");
+  if (!v || champ.value.trim() || etat.commune) return;
+  champ.value = v.slice(0, 80);
+  const res = chercher(IDX.index, champ.value), n = normaliser(champ.value);
+  const exacts = res.filter((c) => c.nom_normalise_ui === n);
+  if (exacts.length === 1) choisir(exacts[0]); else if (res.length === 1) choisir(res[0]); else proposer();
 }
 
 function evaluerCourant() {
@@ -230,6 +241,6 @@ function init() {
     if (a.dataset.contact) suivre("simu_contact_spanc_clic", { canal: a.dataset.contact });
   });
   suivre("simu_vue", {});
-  charger();
+  charger().then(() => { if (IDX) preremplir(); });
 }
 init();

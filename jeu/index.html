@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camion-Pompe : le jeu du vidangeur | Mon Vidangeur</title>
+<meta name="description" content="Mini-jeu gratuit : videz les fosses des villages de l&#39;Oise et de l&#39;Eure avant qu&#39;elles débordent, puis partagez votre score. Sans compte, sans cookie.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://monvidangeur.fr/jeu/">
+<meta property="og:url" content="https://monvidangeur.fr/jeu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mon Vidangeur">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Camion-Pompe : le jeu du vidangeur">
+<meta property="og:description" content="Mini-jeu gratuit : videz les fosses des villages de l&#39;Oise et de l&#39;Eure avant qu&#39;elles débordent, puis partagez votre score. Sans compte, sans cookie.">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/public-sans-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{--n:#0b1f3a;--p:#1747a6;--a:#1747a6;--y:#ffc233;--f:#f1f5fb;--u:#b3261e;--t:#1c2733;--m:#4a5868}*{box-sizing:border-box}body{margin:0;font:1.0625rem/1.6 MVPS,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t)}
+main{max-width:60rem;margin:auto;padding:1.5rem 1rem 3rem}a{color:var(--a)}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #d5dde1;padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:var(--f)}
+.evitement{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem}.evitement:focus{left:1rem}.bref{background:var(--f);border-left:4px solid var(--y);border-radius:0 .9rem .9rem 0;padding:.9rem 1.1rem}
+.table-wrap{overflow-x:auto}form label{display:block;margin:.5rem 0}input,select,textarea{font:inherit;padding:.4rem;width:100%;max-width:28rem}
+input[type=checkbox],input[type=radio]{width:auto}.simu fieldset{border:1px solid #d5dde1;margin:.75rem 0}.carte{border:1px solid #d5dde1;border-left:4px solid var(--a);padding:.5rem 1rem;margin:1rem 0}.suggestions{list-style:none;padding:0}.lien{background:none;color:var(--a);text-decoration:underline;padding:.2rem 0;border:0;cursor:pointer}.bouton2{display:inline-block;border:1px solid var(--a);padding:.3rem .6rem;text-decoration:none}blockquote{margin-inline:0}.cta-fin{margin:1.5rem 0}a.bouton{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.6rem 1.3rem;background:var(--a);color:#fff;text-decoration:none;border-radius:99px;font-weight:700}a.bouton:hover{background:var(--n)}button{font:inherit;padding:.5rem 1rem;background:var(--a);color:#fff;border:0;border-radius:.6rem}
+main a{overflow-wrap:anywhere}.table-wrap{overflow-x:auto;max-width:100%}:focus-visible{outline:3px solid var(--a);outline-offset:2px}main li>a,main li>strong>a,.lien-seul>a{padding-block:.75rem}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.evitement{min-height:44px;display:inline-flex;align-items:center}.simu fieldset>label,.simu label:has(>input[type=radio]),.simu label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.5rem;min-height:44px;margin:0}input[type=text],input[type=date],select{min-height:44px}.suggestions li>*{min-height:44px}
+@media (scripting:enabled){ #simulateur-vente[hidden]{display:block;visibility:hidden}}
+.simu-repli{display:none}@media (scripting:enabled){ #simulateur-vente[hidden]{position:relative}#simulateur-vente[hidden]>.simu-repli{display:block;position:absolute;inset:0 0 auto 0;margin:0;padding:.75rem 1rem;border:1px solid #d5dde1;border-left:4px solid var(--a);background:#fff;animation:simu-repli 0s 3s both}}@keyframes simu-repli{from{visibility:hidden}to{visibility:visible}}
+nav[aria-label="Fil d'Ariane"] a{padding-block:.75rem}.carte a,main p>a[href^="#"],footer a{display:inline-flex;align-items:center;min-height:44px}
+td>a.lien-cellule{display:inline-flex;align-items:center;min-height:44px}
+.mesure-opposition button{min-height:44px}
+@font-face{font-family:MVPS;src:url(/assets/fonts/public-sans-sub.woff2) format("woff2");font-weight:400 800;font-display:swap}
+h1,h2,h3{color:var(--n);line-height:1.15;letter-spacing:-.015em}h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}h2{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-top:2.2rem}th{color:var(--n)}
+.top{background:var(--n);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem clamp(1rem,4vw,3rem)}
+.logo{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0;padding:0}.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:99px;color:#fff;font-weight:600;text-decoration:none}.top nav a:hover,.top nav a[aria-current]{background:#ffffff26}.top nav .nav-urgence{background:var(--u)}.nav-menu{display:none}
+.pied{background:var(--n);color:#c9d5e6;font-size:.9rem}.pied>div{max-width:78rem;margin:auto;padding:2.5rem 1rem}.pied a{color:#fff;margin-right:1rem}
+@media(max-width:47.99rem){.top .menu li{display:none}.top .menu li.nav-menu,.top .menu li:has(.nav-urgence){display:block}.top nav a{padding:0 .9rem}.logo{font-size:1.05rem}}
+.jeu canvas{display:block;width:100%;height:auto;background:var(--f);border:1px solid #d5dde1;border-radius:.9rem;touch-action:manipulation}
+.jeu-hud{display:flex;flex-wrap:wrap;gap:.25rem .75rem;margin:.5rem 0;font-weight:700;color:var(--n)}
+.jeu-villages{list-style:none;padding:0;margin:.5rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.4rem}.jeu-villages[hidden]{display:none}
+.jeu-villages button{width:100%;min-height:44px;text-align:left;font-size:.95rem;padding:.4rem .6rem}.jeu-villages .jeu-depot{background:var(--n)}
+.jeu .bouton2,.jeu button.bouton2{background:#fff;color:var(--a);min-height:44px;border-radius:.6rem}
+.jeu fieldset>label{display:flex;align-items:center;gap:.5rem;min-height:44px}
+#jeu-image{max-width:100%;height:auto}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Camion-Pompe","url":"https://monvidangeur.fr/jeu/","description":"Mini-jeu gratuit : videz les fosses des villages de l'Oise et de l'Eure avant qu'elles débordent, puis partagez votre score. Sans compte, sans cookie.","inLanguage":"fr-FR","genre":"Jeu d'arcade","gamePlatform":"Navigateur web","applicationCategory":"GameApplication","operatingSystem":"Tous (navigateur web)","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-11-30","spatialCoverage":[{"@type":"AdministrativeArea","name":"Oise"},{"@type":"AdministrativeArea","name":"Eure"}],"publisher":{"@type":"Organization","name":"Mon Vidangeur","url":"https://monvidangeur.fr/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le jeu collecte-t-il des données ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le jeu tourne entièrement dans votre navigateur : aucun compte, aucun cookie, aucun envoi, aucun enregistrement. Le score et l'image à partager sont fabriqués sur votre appareil et disparaissent quand vous fermez la page."}},{"@type":"Question","name":"À quel niveau faut-il vraiment vider une fosse toutes eaux ?","acceptedAnswer":{"@type":"Answer","text":"Quand la hauteur de boues atteint au plus 50 % du volume utile, sauf mention contraire dans l'avis d'agrément du dispositif (arrêté du 7/09/2009 modifié, art. 15). Dans le jeu, la jauge passe au jaune à ce seuil."}},{"@type":"Question","name":"Une vraie fosse se remplit-elle aussi vite que dans le jeu ?","acceptedAnswer":{"@type":"Answer","text":"Non : le jeu accélère tout. D'après les mesures du Cemagref, une fosse de 3 m³ utilisée par 4 personnes atteint le seuil de 50 % en 5,1 ans environ (0,2 L de boues par personne et par jour). Pour estimer votre propre date, utilisez l'outil « Ma fosse sera pleine le… »."}},{"@type":"Question","name":"Les villages du jeu sont-ils réels ?","acceptedAnswer":{"@type":"Answer","text":"Les noms et les positions sur la carte sont ceux de vraies communes de l'Oise et de l'Eure (code officiel géographique 2026). Leurs fosses, leurs niveaux et le dépôt du camion sont inventés pour le jeu : le jeu ne dit rien de l'assainissement réel de ces communes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://monvidangeur.fr/"},{"@type":"ListItem","position":2,"name":"Vidange","item":"https://monvidangeur.fr/vidange-fosse-septique/"},{"@type":"ListItem","position":3,"name":"Camion-Pompe, le jeu","item":"https://monvidangeur.fr/jeu/"}]}]}</script>
+</head>
+<body data-indexable="oui">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="top"><a class="logo" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="10" fill="#ffc233"/><path d="M18 7c4.5 5.5 7.5 9.5 7.5 13.5a7.5 7.5 0 01-15 0C10.5 16.5 13.5 12.5 18 7z" fill="#0b1f3a"/></svg><span>Mon Vidangeur</span><span class="vh">, accueil</span></a><nav aria-label="Menu principal"><ul class="menu">
+<li><a href="/vidange-fosse-septique/">Vidange</a></li>
+<li><a href="/controle-spanc/">Contrôle SPANC</a></li>
+<li><a href="/guides/">Guides</a></li>
+<li><a href="/urgence/" class="nav-urgence">Urgence</a></li>
+<li class="nav-menu"><a href="/jeu/#menu">Menu</a></li>
+</ul></nav></header>
+<main id="contenu" tabindex="-1"><nav aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/vidange-fosse-septique/">Vidange</a> › <span aria-current="page">Camion-Pompe, le jeu</span></nav>
+
+<h1>Camion-Pompe : le jeu du vidangeur dans l'Oise et l'Eure</h1>
+<p class="bref"><strong>En bref.</strong> Vous conduisez un camion de vidange entre les villages de l'Oise ou de l'Eure. Les jauges de boues montent : videz chaque fosse avant qu'elle déborde, et pensez à vider la citerne au dépôt. La jauge passe au jaune à <strong>50 % du volume utile</strong>, le vrai seuil de vidange d'une fosse toutes eaux. Partie de 90 secondes, 3 débordements et c'est fini. Gratuit, sans compte, sans cookie : rien n'est envoyé ni enregistré.</p>
+
+<div id="jeu" class="jeu" hidden>
+<div id="jeu-depart">
+<fieldset>
+<legend>Choisissez votre département</legend>
+<label><input type="radio" name="jeu-dep" value="oise" checked> Oise (60)</label>
+<label><input type="radio" name="jeu-dep" value="eure"> Eure (27)</label>
+</fieldset>
+<p><button type="button" id="jeu-jouer">Jouer</button></p>
+</div>
+<div id="jeu-partie" hidden>
+<p class="jeu-hud" aria-hidden="true"><span id="jeu-temps">90 s</span> · <span id="jeu-score">0 point</span> · <span id="jeu-citerne">Citerne 0/3</span> · <span id="jeu-debord">0/3 débordement</span></p>
+<canvas id="jeu-carte" width="800" height="500" role="img" aria-label="Carte du jeu : villages, jauges de boues et camion. Utilisez les boutons sous la carte ou les touches 1 à 9."></canvas>
+<p class="jeu-aide"><small>Touchez un village sur la carte (numéros dans la liste ci-dessous), ou utilisez les boutons. Clavier : touches 1 à 9 pour les villages, 0 ou D pour le dépôt, P pour la pause.</small></p>
+<ul class="jeu-villages" data-dep="oise" data-nom="Oise" data-dans="dans l&#39;Oise" hidden>
+<li><button type="button" class="jeu-v" data-x="0.15" data-y="0.117" data-nom="Grandvilliers">1 · Grandvilliers</button></li>
+<li><button type="button" class="jeu-v" data-x="0.196" data-y="0.564" data-nom="Auneuil">2 · Auneuil</button></li>
+<li><button type="button" class="jeu-v" data-x="0.07" data-y="0.678" data-nom="Trie-Château">3 · Trie-Château</button></li>
+<li><button type="button" class="jeu-v" data-x="0.454" data-y="0.297" data-nom="Wavignies">4 · Wavignies</button></li>
+<li><button type="button" class="jeu-v" data-x="0.338" data-y="0.637" data-nom="Noailles">5 · Noailles</button></li>
+<li><button type="button" class="jeu-v" data-x="0.564" data-y="0.294" data-nom="Maignelay-Montigny">6 · Maignelay-Montigny</button></li>
+<li><button type="button" class="jeu-v" data-x="0.95" data-y="0.127" data-nom="Guiscard">7 · Guiscard</button></li>
+<li><button type="button" class="jeu-v" data-x="0.756" data-y="0.489" data-nom="Venette">8 · Venette</button></li>
+<li><button type="button" class="jeu-v" data-x="0.959" data-y="0.912" data-nom="Mareuil-sur-Ourcq">9 · Mareuil-sur-Ourcq</button></li>
+<li><button type="button" class="jeu-v jeu-depot" data-x="0.5" data-y="0.5" data-nom="Dépôt">0 · Dépôt (vider la citerne)</button></li>
+</ul>
+<ul class="jeu-villages" data-dep="eure" data-nom="Eure" data-dans="dans l&#39;Eure" hidden>
+<li><button type="button" class="jeu-v" data-x="0.09" data-y="0.249" data-nom="Épaignes">1 · Épaignes</button></li>
+<li><button type="button" class="jeu-v" data-x="0.082" data-y="0.427" data-nom="Thiberville">2 · Thiberville</button></li>
+<li><button type="button" class="jeu-v" data-x="0.255" data-y="0.833" data-nom="Rugles">3 · Rugles</button></li>
+<li><button type="button" class="jeu-v" data-x="0.298" data-y="0.522" data-nom="Beaumont-le-Roger">4 · Beaumont-le-Roger</button></li>
+<li><button type="button" class="jeu-v" data-x="0.62" data-y="0.175" data-nom="Pîtres">5 · Pîtres</button></li>
+<li><button type="button" class="jeu-v" data-x="0.644" data-y="0.451" data-nom="Clef Vallée d&#39;Eure">6 · Clef Vallée d&#39;Eure</button></li>
+<li><button type="button" class="jeu-v" data-x="0.602" data-y="0.88" data-nom="Nonancourt">7 · Nonancourt</button></li>
+<li><button type="button" class="jeu-v" data-x="0.785" data-y="0.228" data-nom="Frenelles-en-Vexin">8 · Frenelles-en-Vexin</button></li>
+<li><button type="button" class="jeu-v" data-x="0.78" data-y="0.743" data-nom="Ivry-la-Bataille">9 · Ivry-la-Bataille</button></li>
+<li><button type="button" class="jeu-v jeu-depot" data-x="0.5" data-y="0.5" data-nom="Dépôt">0 · Dépôt (vider la citerne)</button></li>
+</ul>
+<p><button type="button" id="jeu-pause" class="bouton2">Pause</button></p>
+<div id="jeu-annonce" class="vh" role="status" aria-live="polite"></div>
+</div>
+<div id="jeu-fin" hidden>
+<h2 id="resultat" tabindex="-1">Fin de la tournée</h2>
+<p id="jeu-resultat"></p>
+<p><img id="jeu-image" alt="" width="600" height="315"></p>
+<p><button type="button" id="jeu-partager" hidden>Partager mon score</button> <button type="button" id="jeu-copier" class="bouton2">Copier le texte du score</button> <button type="button" id="jeu-png" class="bouton2">Télécharger l'image (PNG)</button> <button type="button" id="jeu-rejouer" class="bouton2">Rejouer</button></p>
+<p id="jeu-copie" role="status" aria-live="polite"></p>
+<div class="carte"><p><strong>Et votre vraie fosse ?</strong> <a id="jeu-cta-dep" href="/vidangeurs-agrees/oise/">Trouver un vidangeur agréé</a> sur la liste préfectorale, ou estimer la date de votre prochaine vidange avec <a href="/ma-fosse-sera-pleine-le/">Ma fosse sera pleine le…</a>.</p></div>
+</div>
+</div>
+<noscript><p>Le jeu a besoin de JavaScript. La règle qu'il illustre est détaillée ci-dessous.</p></noscript>
+
+<h2 id="comment-jouer">Comment jouer</h2>
+<ul>
+<li>Choisissez l'Oise ou l'Eure : 18 vraies communes, 9 par département, placées selon leur position réelle.</li>
+<li>Touchez ou cliquez un village (ou appuyez sur son numéro) : le camion y va et vide la fosse. La citerne contient 3 vidanges : passez ensuite au dépôt (touche 0 ou D).</li>
+<li>Points : 10 par fosse vidée avant le seuil de 50 % (jauge bleue), 4 si la jauge était déjà jaune, 1 si la fosse était presque vide. Une jauge pleine, c'est un débordement : au troisième, la partie s'arrête.</li>
+<li>À la fin, copiez le texte du score ou téléchargez l'image pour la partager.</li>
+</ul>
+
+<h2 id="la-vraie-regle">Ce que le jeu simplifie, et la vraie règle</h2>
+<ul>
+<li><strong>Le seuil est réel.</strong> Une fosse toutes eaux se vidange quand la hauteur de boues atteint au plus <strong>50 % du volume utile</strong>, sauf mention contraire dans l'avis d'agrément du dispositif (arrêté du 7/09/2009 modifié, art. 15). Pour une micro-station, le seuil est fixé par son avis d'agrément : voir <a href="/guides/micro-station-entretien-pannes/">l'entretien des micro-stations</a>.</li>
+<li><strong>Le temps est faux.</strong> Dans le jeu, une jauge se remplit en quelques secondes. D'après les mesures du Cemagref, une fosse de 3 m³ utilisée par 4 personnes atteint le seuil en 5,1 ans environ (0,2 L de boues par personne et par jour). Votre date à vous : <a href="/ma-fosse-sera-pleine-le/">Ma fosse sera pleine le…</a>.</li>
+<li><strong>Le vidangeur est agréé.</strong> La vidange est faite par une entreprise agréée par le préfet, qui remet un bordereau de suivi des matières de vidange en trois volets, dont un pour vous (arrêté « agrément » du 7/09/2009 modifié, art. 9 et annexe II). Comment le vérifier : <a href="/guides/reconnaitre-vidangeur-agree-bordereau/">vidangeur agréé et bordereau</a>.</li>
+<li><strong>Un vrai débordement n'est pas un jeu.</strong> Odeurs, refoulements, eaux qui remontent : voir <a href="/urgence/fosse-septique-pleine-qui-deborde/">fosse septique pleine qui déborde</a>.</li>
+<li><strong>Les villages sont réels, leurs fosses non.</strong> Les communes et leur position viennent du code officiel géographique 2026 ; les niveaux, les fosses et le dépôt du jeu sont inventés pour le jeu et ne disent rien de l'assainissement de ces communes.</li>
+</ul>
+
+<h2 id="votre-vraie-fosse">Votre vraie fosse</h2>
+<ul>
+<li>Listes officielles des vidangeurs agréés par la préfecture : <a href="/vidangeurs-agrees/oise/">Oise</a> et <a href="/vidangeurs-agrees/eure/">Eure</a>.</li>
+<li>Date estimée de votre prochaine vidange, avec rappel agenda : <a href="/ma-fosse-sera-pleine-le/">Ma fosse sera pleine le…</a>.</li>
+<li>Votre commune, votre SPANC : <a href="/trouver-un-professionnel/">trouver un professionnel</a>.</li>
+</ul>
+
+<h2 id="questions-frequentes">Questions fréquentes</h2>
+<h3 id="le-jeu-collecte-t-il-des-donnees">Le jeu collecte-t-il des données ?</h3>
+<p>Non. Le jeu tourne entièrement dans votre navigateur : aucun compte, aucun cookie, aucun envoi, aucun enregistrement. Le score et l&#39;image à partager sont fabriqués sur votre appareil et disparaissent quand vous fermez la page.</p>
+<h3 id="a-quel-niveau-faut-il-vraiment-vider-une-fosse-toutes-eaux">À quel niveau faut-il vraiment vider une fosse toutes eaux ?</h3>
+<p>Quand la hauteur de boues atteint au plus 50 % du volume utile, sauf mention contraire dans l&#39;avis d&#39;agrément du dispositif (arrêté du 7/09/2009 modifié, art. 15). Dans le jeu, la jauge passe au jaune à ce seuil.</p>
+<h3 id="une-vraie-fosse-se-remplit-elle-aussi-vite-que-dans-le-jeu">Une vraie fosse se remplit-elle aussi vite que dans le jeu ?</h3>
+<p>Non : le jeu accélère tout. D&#39;après les mesures du Cemagref, une fosse de 3 m³ utilisée par 4 personnes atteint le seuil de 50 % en 5,1 ans environ (0,2 L de boues par personne et par jour). Pour estimer votre propre date, utilisez l&#39;outil « Ma fosse sera pleine le… ».</p>
+<h3 id="les-villages-du-jeu-sont-ils-reels">Les villages du jeu sont-ils réels ?</h3>
+<p>Les noms et les positions sur la carte sont ceux de vraies communes de l&#39;Oise et de l&#39;Eure (code officiel géographique 2026). Leurs fosses, leurs niveaux et le dépôt du camion sont inventés pour le jeu : le jeu ne dit rien de l&#39;assainissement réel de ces communes.</p>
+
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Arrêté du 7 septembre 2009 modifié fixant les prescriptions techniques applicables aux installations d'ANC recevant une charge brute de pollution organique inférieure ou égale à 1,2 kg/j de DBO5 (NOR DEVO0809422A), art. 15 : vidange lorsque la hauteur de boues atteint au plus 50 % du volume utile, sauf mention contraire dans l'avis d'agrément — Légifrance, version consolidée — <a rel="noopener" href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000021125886">Lire sur Légifrance</a> (consulté le 24/11/2026)</li>
+<li>Arrêté du 7 septembre 2009 modifié définissant les modalités d'agrément des personnes réalisant les vidanges et prenant en charge le transport et l'élimination des matières extraites des installations d'assainissement non collectif (NOR DEVO0920065A), art. 9 et annexe II : bordereau de suivi des matières de vidange en trois volets — Légifrance, version consolidée — <a rel="noopener" href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000021127071">Lire sur Légifrance</a> (consulté le 27/10/2026)</li>
+<li>Hervé Philip et Siegfried Maunoir (Cemagref), « Dimensionnement et entretien des fosses toutes eaux : nouvelles tendances », L'Eau, l'Industrie, les Nuisances n° 263, juillet 2003, p. 51 : exemple pour 4 personnes et 50 % du volume utile, 5,1 ans pour une fosse de 3 m³ à 0,2 L/personne/jour — <a rel="noopener" href="https://www.revue-ein.com/article/dimensionnement-et-entretien-des-fosses-toutes-eaux--nouvelles-tendances">Lire sur revue-ein.com</a> (consulté le 29/11/2026)</li>
+<li>Villages du jeu : communes de l'Oise et de l'Eure du code officiel géographique 2026 (INSEE), centre géographique et population lus sur l'API Découpage administratif — <a rel="noopener" href="https://geo.api.gouv.fr/decoupage-administratif/communes">geo.api.gouv.fr</a> (consulté le 30/11/2026)</li>
+</ul>
+<p>Dernière mise à jour de la page : 30/11/2026.</p>
+<script src="/assets/camion-pompe.js" defer></script>
+
+</main>
+<footer class="pied"><div>
+<p>Mon Vidangeur est un site d'information indépendant, ce n'est pas un service public. <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Données personnelles et cookies</a></p>
+<p>Vidange de fosse septique par commune : <a href="/vidange-fosse-septique/oise/">Oise</a></p>
+<p>Ni publicité, ni cookie de mesure, ni envoi de vos saisies. Seul l'hébergeur dépose un cookie technique. Statistiques de visite anonymes, sur notre propre hébergement : <a href="/confidentialite/#mesure-audience">vous y opposer</a>.</p>
+<p>Données : relevé des tarifs et services SPANC de l'Oise et de l'Eure, mis à jour le 13/11/2026.</p>
+<nav id="menu" aria-label="Menu (pied de page)"><a href="/">Accueil</a> <a href="/vidange-fosse-septique/">Vidange</a> <a href="/controle-spanc/">Contrôle SPANC</a> <a href="/guides/">Guides</a> <a href="/urgence/">Urgence</a></nav>
+</div></footer>
+<script src="/assets/mesure.js" data-matomo="https://stats.monvidangeur.fr/" data-site="1" defer></script>
+</body>
+</html>

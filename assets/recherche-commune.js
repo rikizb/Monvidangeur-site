@@ -50,15 +50,24 @@
     var liste = el("ul", "", { "class": "vid-liste" });
     (d.l || []).forEach(function (l) {
       var li = el("li"), nom = el("span", "", { "class": "vid-nom" });
-      nom.appendChild(el("strong", l[0]));
+      if (l[5]) {
+        var aNom = el("a", "", { href: l[5] });
+        aNom.appendChild(el("strong", l[0]));
+        nom.appendChild(aNom);
+      } else {
+        nom.appendChild(el("strong", l[0]));
+      }
       nom.appendChild(document.createTextNode(" · " + l[1]));
       li.appendChild(nom);
       var acts = el("span", "", { "class": "vid-acts" });
-      if (l[2]) {
-        var aSite = el("a", "Site", { href: l[2], rel: "noopener noreferrer", "data-evt-action": "site" });
-        acts.appendChild(aSite);
+      if (l[3]) {
+        acts.appendChild(el("a", l[4] ? ("Appeler " + l[4]) : "Appeler", { href: "tel:" + l[3], "data-evt-action": "tel" }));
       }
-      acts.appendChild(el("a", "Voir la liste", { href: d.url, "data-evt-action": "liste" }));
+      if (l[2]) {
+        acts.appendChild(el("a", "Site", { href: l[2], rel: "noopener noreferrer", "data-evt-action": "site" }));
+      }
+      if (l[5]) acts.appendChild(el("a", "Fiche", { href: l[5] }));
+      else acts.appendChild(el("a", "Voir la liste", { href: d.url, "data-evt-action": "liste" }));
       li.appendChild(acts);
       liste.appendChild(li);
     });
@@ -66,7 +75,7 @@
     var plus = el("p", "", { "class": "vid-plus" });
     plus.appendChild(el("a", "Voir les " + d.nb + " vidangeurs agréés " + d.de, { href: d.url, "data-evt-action": "liste" }));
     sec.appendChild(plus);
-    var src = el("p", "Source : liste préfectorale " + d.de + ", mise à jour le " + d.date + ". En cas de différence, cette liste fait foi. Téléphone : non publié par la préfecture.", { "class": "mini" });
+    var src = el("p", "Source : liste préfectorale " + d.de + ", mise à jour le " + d.date + ". En cas de différence, cette liste fait foi. La préfecture ne publie pas de téléphone : les numéros affichés, quand ils sont présents, ont été relevés le 1er décembre 2026 sur le site de l'entreprise ou une fiche publique où le nom et la commune concordent.", { "class": "mini" });
     sec.appendChild(src);
     if (data.correction) {
       var corr = el("p", "", { "class": "vid-corrige" });

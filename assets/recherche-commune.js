@@ -41,6 +41,41 @@
     out.sort(function (a, b) { return a[0] - b[0] || (a[1].k < b[1].k ? -1 : a[1].k > b[1].k ? 1 : 0); });
     return { chiffres: chiffres, k: k, liste: out.map(function (x) { return x[1]; }) };
   }
+  function blocVid(d, code) {
+    var sec = el("section", "", { "class": "vid-proche", "data-vid-page": "recherche", "aria-labelledby": "vid-titre-recherche" });
+    sec.appendChild(el("h2", "Vidangeurs agréés près de chez vous", { id: "vid-titre-recherche" }));
+    var intro = el("p", "", { "class": "vid-intro" });
+    intro.appendChild(document.createTextNode(d.nb + " entreprises agréées par la préfecture " + d.de + ", d'après la liste mise à jour le " + d.date + ". L'ordre est alphabétique uniquement."));
+    sec.appendChild(intro);
+    var liste = el("ul", "", { "class": "vid-liste" });
+    (d.l || []).forEach(function (l) {
+      var li = el("li"), nom = el("span", "", { "class": "vid-nom" });
+      nom.appendChild(el("strong", l[0]));
+      nom.appendChild(document.createTextNode(" · " + l[1]));
+      li.appendChild(nom);
+      var acts = el("span", "", { "class": "vid-acts" });
+      if (l[2]) {
+        var aSite = el("a", "Site", { href: l[2], rel: "noopener noreferrer", "data-evt-action": "site" });
+        acts.appendChild(aSite);
+      }
+      acts.appendChild(el("a", "Voir la liste", { href: d.url, "data-evt-action": "liste" }));
+      li.appendChild(acts);
+      liste.appendChild(li);
+    });
+    sec.appendChild(liste);
+    var plus = el("p", "", { "class": "vid-plus" });
+    plus.appendChild(el("a", "Voir les " + d.nb + " vidangeurs agréés " + d.de, { href: d.url, "data-evt-action": "liste" }));
+    sec.appendChild(plus);
+    var src = el("p", "Source : liste préfectorale " + d.de + ", mise à jour le " + d.date + ". En cas de différence, cette liste fait foi. Téléphone : non publié par la préfecture.", { "class": "mini" });
+    sec.appendChild(src);
+    if (data.correction) {
+      var corr = el("p", "", { "class": "vid-corrige" });
+      var mail = "mailto:" + data.correction + "?subject=" + encodeURIComponent("Correction de fiche vidangeur");
+      corr.appendChild(el("a", "Vous êtes vidangeur ? Corrigez votre fiche", { href: mail }));
+      sec.appendChild(corr);
+    }
+    return sec;
+  }
   function ligne(c) {
     var li = el("li"), p = c[5] >= 0 ? data.c[c[5]] : c, d = data.deps[c[1]];
     li.appendChild(el("strong", c[0]));
@@ -72,6 +107,8 @@
       var ul = el("ul", "", { "class": "liens" });
       r.liste.slice(0, MAX).forEach(function (c) { ul.appendChild(ligne(c)); });
       res.appendChild(ul);
+      var premier = r.liste[0], dvid = data.vid && data.vid[premier[1]];
+      if (dvid) res.appendChild(blocVid(dvid, premier[1]));
     }).catch(function () {
       statut.textContent = "La recherche est indisponible pour le moment.";
     });

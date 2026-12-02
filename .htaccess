@@ -30,6 +30,13 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule (^|/)\. - [R=404,L]
 RewriteRule ^README\.txt$ - [R=404,L,NC]
 
+# >>> FICHES-VIDANGEURS-RETIREES (A6, verif_agrements.py)
+# 301 des fiches /vidangeur/<slug>/ retirées (agrément expiré) vers la liste du département ; source data/fiches-retirees.csv
+RewriteRule ^vidangeur/boulenger-frederic/?$ https://monvidangeur.fr/vidangeurs-agrees/somme/ [R=301,L]
+RewriteRule ^vidangeur/mayolle-assainissement/?$ https://monvidangeur.fr/vidangeurs-agrees/somme/ [R=301,L]
+RewriteRule ^vidangeur/sarl-agri-vimeu/?$ https://monvidangeur.fr/vidangeurs-agrees/somme/ [R=301,L]
+# <<< FICHES-VIDANGEURS-RETIREES
+
 # 0 bis. Répertoire demandé sans slash final (/guides) → UNE redirection 301 vers https://monvidangeur.fr/guides/, sans port, depuis tout hôte du site
 #    et tout protocole (remplace la redirection de mod_dir, qui ajoutait « :443 » et faisait 2 sauts depuis www ou http). Query conservée.
 #    « DirectorySlash Off » n'est actif que si mod_rewrite l'est (sinon mod_dir garde sa redirection par défaut) ; listing exclu par « Options -Indexes ».

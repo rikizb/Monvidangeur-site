@@ -7,7 +7,7 @@
 
   var OPPOSITION = "mv_mesure_opposition";
 
-  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche"]}};
+  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche"]},"revendication":{"lien":["fiche"],"mail":["page"]}};
 
   function oppose() { return document.cookie.split(/;\s*/).indexOf(OPPOSITION + "=1") >= 0; }
   function ecrireOpposition(actif) {
@@ -67,6 +67,8 @@
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
       var href = a.getAttribute("href"), dansSimu = !!(simu && simu.contains(a)), lieu = dansSimu ? "simulateur" : "page";
+      var actionRev = a.getAttribute("data-rev-action");
+      if (actionRev) return void suivre("revendication", actionRev, a.getAttribute("data-rev-page"));
       var bloc = a.closest && a.closest("[data-vid-page]");
       var actionVid = a.getAttribute("data-evt-action");
       if (bloc && actionVid) {

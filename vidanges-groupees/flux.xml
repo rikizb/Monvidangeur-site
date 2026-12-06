@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Vidanges groupées Oise, Eure, Somme · Mon Vidangeur</title>
+  <link>https://monvidangeur.fr/vidanges-groupees/</link>
+  <atom:link href="https://monvidangeur.fr/vidanges-groupees/flux.xml" rel="self" type="application/rss+xml"/>
+  <description>Campagnes de vidange groupée publiées par les SPANC et collectivités de l'Oise, de l'Eure et de la Somme, avec lien vers la source officielle.</description>
+  <language>fr-FR</language>
+  <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <item>
+    <title>[À venir] Oise (60) · Communauté de communes du Pays de Bray (SPANC) : Campagne de printemps 2027 : inscriptions en février</title>
+    <link>https://monvidangeur.fr/vidanges-groupees/#cc-pays-de-bray-printemps-2027</link>
+    <guid isPermaLink="false">monvidangeur-vidanges-groupees-cc-pays-de-bray-printemps-2027</guid>
+    <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+    <category>Oise</category>
+    <description>Période : Campagne de printemps ; dates de passage 2027 non publiées. Inscription : En février (rythme annuel publié : « Campagne de printemps inscriptions en février ») ; dates exactes 2027 à confirmer auprès du SPANC. Territoire : Communes de la CC du Pays de Bray (Oise), dont La Landelle. Tarif : Non publié en ligne (indiqué sur le bon de commande). Contact : 03 44 81 35 26 · contact@cc-paysdebray.fr. Source officielle : https://www.mairie-lalandelle.fr/Vidange-des-fosses-septiques.html</description>
+  </item>
+  <item>
+    <title>[Passée] Oise (60) · Communauté de communes du Pays de Bray (SPANC) : Campagne de printemps 2026</title>
+    <link>https://monvidangeur.fr/vidanges-groupees/#cc-pays-de-bray-printemps-2026</link>
+    <guid isPermaLink="false">monvidangeur-vidanges-groupees-cc-pays-de-bray-printemps-2026</guid>
+    <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+    <category>Oise</category>
+    <description>Période : Du 23 mars au 10 avril 2026. Inscription : En février 2026. Territoire : Communes de la CC du Pays de Bray (Oise), dont La Landelle. Tarif : Non publié en ligne (indiqué sur le bon de commande). Contact : 03 44 81 35 26 · contact@cc-paysdebray.fr. Source officielle : https://www.mairie-lalandelle.fr/Vidange-des-fosses-septiques.html</description>
+  </item>
+  <item>
+    <title>[Récurrente, dates non publiées] Oise (60) · Communauté de communes des Sablons (SPANC) : Campagnes de vidanges groupées de printemps et d'automne</title>
+    <link>https://monvidangeur.fr/vidanges-groupees/#cc-sablons-printemps-automne</link>
+    <guid isPermaLink="false">monvidangeur-vidanges-groupees-cc-sablons-printemps-automne</guid>
+    <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+    <category>Oise</category>
+    <description>Période : Deux campagnes par an, au printemps et à l'automne ; dates non publiées. Inscription : Bon de commande à renvoyer au SPANC (spanc@cc-sablons.fr ou 2 rue de Méru, 60175 Villeneuve-les-Sablons) ; le SPANC regroupe les demandes puis l'entreprise prend rendez-vous. Territoire : Communes de la CC des Sablons (Oise), dont Méru, Esches, Andeville, Bornel, Amblainville. Tarif : Curage jusqu'à 4 000 L et 30 m de tuyau : 275 € TTC (TVA 10 %) ou 300 € TTC (TVA 20 %) ; en urgence 396 € ou 432 € TTC ; tarifs en vigueur au 1er juillet 2026, payés au Trésor public après l'intervention. Contact : 03 44 22 01 60 · spanc@cc-sablons.fr. Source officielle : https://cc-sablons.com/vidange-des-installations-individuelles/</description>
+  </item>
+</channel>
+</rss>

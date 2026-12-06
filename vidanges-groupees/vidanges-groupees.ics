@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//monvidangeur.fr//Vidanges groupees//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vidanges groupées Oise\, Eure\, Somme
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:cc-pays-de-bray-printemps-2027@monvidangeur.fr
+DTSTAMP:20261206T070000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270301
+SUMMARY:Vidange groupée 60 · Communauté de communes du Pays de Bray (SPA
+ NC) : Campagne de printemps 2027 : inscriptions en février
+DESCRIPTION:Période : Campagne de printemps \; dates de passage 2027 non p
+ ubliées. Inscription : En février (rythme annuel publié : « Campagne d
+ e printemps inscriptions en février ») \; dates exactes 2027 à confirme
+ r auprès du SPANC. Tarif : Non publié en ligne (indiqué sur le bon de c
+ ommande). Contact : 03 44 81 35 26 · contact@cc-paysdebray.fr. Source off
+ icielle : https://www.mairie-lalandelle.fr/Vidange-des-fosses-septiques.ht
+ ml
+LOCATION:Communes de la CC du Pays de Bray (Oise)\, dont La Landelle
+URL:https://monvidangeur.fr/vidanges-groupees/#cc-pays-de-bray-printemps-20
+ 27
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

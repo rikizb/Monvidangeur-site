@@ -7,7 +7,7 @@
 
   var OPPOSITION = "mv_mesure_opposition";
 
-  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche"]},"revendication":{"lien":["fiche"],"mail":["page"]}};
+  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"]},"revendication":{"lien":["fiche"],"mail":["page"]},"scan":{"verdict":["trouve","expire","non_trouve"],"fiche":[null]}};
 
   function oppose() { return document.cookie.split(/;\s*/).indexOf(OPPOSITION + "=1") >= 0; }
   function ecrireOpposition(actif) {
@@ -63,12 +63,20 @@
         if (a) suivreUneFois("simulateur", "verdict", a.getAttribute("data-verdict"));
       }).observe(resultat, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-verdict"] });
     }
+
+    var scanR = document.querySelector("[data-scan-resultat]");
+    if (scanR && window.MutationObserver) new MutationObserver(function () {
+      var v = scanR.querySelector("[data-scan-verdict]");
+      if (v) suivre("scan", "verdict", v.getAttribute("data-scan-verdict"));
+    }).observe(scanR, { childList: true });
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
       var href = a.getAttribute("href"), dansSimu = !!(simu && simu.contains(a)), lieu = dansSimu ? "simulateur" : "page";
       var actionDl = a.getAttribute("data-evt-telechargement");
       if (actionDl) return void suivre("telechargement", actionDl, location.pathname);
+      var actionScan = a.getAttribute("data-evt-scan");
+      if (actionScan) return void suivre("scan", actionScan);
       var actionRev = a.getAttribute("data-rev-action");
       if (actionRev) return void suivre("revendication", actionRev, a.getAttribute("data-rev-page"));
       var bloc = a.closest && a.closest("[data-vid-page]");

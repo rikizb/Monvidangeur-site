@@ -67,6 +67,8 @@
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
       var href = a.getAttribute("href"), dansSimu = !!(simu && simu.contains(a)), lieu = dansSimu ? "simulateur" : "page";
+      var actionDl = a.getAttribute("data-evt-telechargement");
+      if (actionDl) return void suivre("telechargement", actionDl, location.pathname);
       var actionRev = a.getAttribute("data-rev-action");
       if (actionRev) return void suivre("revendication", actionRev, a.getAttribute("data-rev-page"));
       var bloc = a.closest && a.closest("[data-vid-page]");

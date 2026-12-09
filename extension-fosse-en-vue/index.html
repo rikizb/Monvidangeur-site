@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fosse en vue : l&#39;extension qui repère les fosses septiques | Mon Vidangeur</title>
+<meta name="description" content="Extension gratuite pour Firefox et Edge : elle repère les maisons en fosse septique dans les annonces immobilières et rappelle 3 questions à poser au vendeur.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://monvidangeur.fr/extension-fosse-en-vue/">
+<meta property="og:url" content="https://monvidangeur.fr/extension-fosse-en-vue/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mon Vidangeur">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Fosse en vue : l&#39;extension qui repère les fosses septiques">
+<meta property="og:description" content="Extension gratuite pour Firefox et Edge : elle repère les maisons en fosse septique dans les annonces immobilières et rappelle 3 questions à poser au vendeur.">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex, follow">
+<link rel="preload" href="/assets/fonts/public-sans-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{--n:#0b1f3a;--p:#1747a6;--a:#1747a6;--y:#ffc233;--f:#f1f5fb;--u:#b3261e;--t:#1c2733;--m:#4a5868}*{box-sizing:border-box}body{margin:0;font:1.0625rem/1.6 MVPS,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t)}
+main{max-width:60rem;margin:auto;padding:1.5rem 1rem 3rem}a{color:var(--a)}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #d5dde1;padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:var(--f)}
+.evitement{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem}.evitement:focus{left:1rem}.bref{background:var(--f);border-left:4px solid var(--y);border-radius:0 .9rem .9rem 0;padding:.9rem 1.1rem}
+.table-wrap{overflow-x:auto}form label{display:block;margin:.5rem 0}input,select,textarea{font:inherit;padding:.4rem;width:100%;max-width:28rem}
+input[type=checkbox],input[type=radio]{width:auto}.simu fieldset{border:1px solid #d5dde1;margin:.75rem 0}.carte{border:1px solid #d5dde1;border-left:4px solid var(--a);padding:.5rem 1rem;margin:1rem 0}.suggestions{list-style:none;padding:0}.lien{background:none;color:var(--a);text-decoration:underline;padding:.2rem 0;border:0;cursor:pointer}.bouton2{display:inline-block;border:1px solid var(--a);padding:.3rem .6rem;text-decoration:none}blockquote{margin-inline:0}.cta-fin{margin:1.5rem 0}a.bouton{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.6rem 1.3rem;background:var(--a);color:#fff;text-decoration:none;border-radius:99px;font-weight:700}a.bouton:hover{background:var(--n)}button{font:inherit;padding:.5rem 1rem;background:var(--a);color:#fff;border:0;border-radius:.6rem}
+main a{overflow-wrap:anywhere}.table-wrap{overflow-x:auto;max-width:100%}:focus-visible{outline:3px solid var(--a);outline-offset:2px}main li>a,main li>strong>a,.lien-seul>a{padding-block:.75rem}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.evitement{min-height:44px;display:inline-flex;align-items:center}.simu fieldset>label,.simu label:has(>input[type=radio]),.simu label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.5rem;min-height:44px;margin:0}input[type=text],input[type=date],select{min-height:44px}.suggestions li>*{min-height:44px}
+@media (scripting:enabled){ #simulateur-vente[hidden]{display:block;visibility:hidden}}
+.simu-repli{display:none}@media (scripting:enabled){ #simulateur-vente[hidden]{position:relative}#simulateur-vente[hidden]>.simu-repli{display:block;position:absolute;inset:0 0 auto 0;margin:0;padding:.75rem 1rem;border:1px solid #d5dde1;border-left:4px solid var(--a);background:#fff;animation:simu-repli 0s 3s both}}@keyframes simu-repli{from{visibility:hidden}to{visibility:visible}}
+nav[aria-label="Fil d'Ariane"] a{padding-block:.75rem}.carte a,main p>a[href^="#"],footer a{display:inline-flex;align-items:center;min-height:44px}
+td>a.lien-cellule{display:inline-flex;align-items:center;min-height:44px}
+.mesure-opposition button{min-height:44px}
+@font-face{font-family:MVPS;src:url(/assets/fonts/public-sans-sub.woff2) format("woff2");font-weight:400 800;font-display:swap}
+h1,h2,h3{color:var(--n);line-height:1.15;letter-spacing:-.015em}h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}h2{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-top:2.2rem}th{color:var(--n)}
+.top{background:var(--n);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem clamp(1rem,4vw,3rem)}
+.logo{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0;padding:0}.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:99px;color:#fff;font-weight:600;text-decoration:none}.top nav a:hover,.top nav a[aria-current]{background:#ffffff26}.top nav .nav-urgence{background:var(--u)}.nav-menu{display:none}
+.pied{background:var(--n);color:#c9d5e6;font-size:.9rem}.pied>div{max-width:78rem;margin:auto;padding:2.5rem 1rem}.pied a{color:#fff;margin-right:1rem}
+@media(max-width:47.99rem){.top .menu li{display:none}.top .menu li.nav-menu,.top .menu li:has(.nav-urgence){display:block}.top nav a{padding:0 .9rem}.logo{font-size:1.05rem}}
+.badge{white-space:nowrap}
+.lien-src{display:inline-block;min-height:24px;padding:.25rem 0;line-height:1.3}.rc-form button{min-height:44px}
+.vid-proche{border:1px solid #d5dde1;border-left:4px solid var(--a);background:#fff;padding:.8rem 1rem;margin:1.25rem 0;border-radius:0 .9rem .9rem 0}.vid-proche h2,.vid-proche h3{margin:0 0 .5rem;font-size:1.2rem}.vid-switch{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}.vid-switch button{background:#fff;color:var(--a);border:1px solid var(--a);border-radius:99px;padding:.35rem .85rem;min-height:44px;cursor:pointer}.vid-switch button[aria-current=true]{background:var(--f);color:var(--a);border-width:2px;font-weight:700}.vid-intro,.vid-plus,.vid-corrige{margin:.4rem 0}.vid-liste{list-style:none;margin:0;padding:0}.vid-liste li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .75rem;padding:.5rem 0;border-top:1px solid #d5dde1}.vid-liste li:first-child{border-top:0}.vid-nom{flex:1 1 12rem}.vid-acts{display:flex;flex-wrap:wrap;gap:.4rem}.vid-acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid var(--a);border-radius:99px;text-decoration:none;font-weight:600;font-size:.9rem}.vid-plus a,.vid-corrige a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Fosse en vue","url":"https://monvidangeur.fr/extension-fosse-en-vue/","applicationCategory":"BrowserApplication","operatingSystem":"Firefox, Microsoft Edge","softwareVersion":"1.0.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"fr-FR","description":"Extension gratuite pour Firefox et Edge : elle repère les maisons en fosse septique dans les annonces immobilières et rappelle 3 questions à poser au vendeur.","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Mon Vidangeur","url":"https://monvidangeur.fr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://monvidangeur.fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://monvidangeur.fr/guides/"},{"@type":"ListItem","position":3,"name":"Extension Fosse en vue","item":"https://monvidangeur.fr/extension-fosse-en-vue/"}]}]}</script>
+</head>
+<body data-indexable="non">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="top"><a class="logo" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="10" fill="#ffc233"/><path d="M18 7c4.5 5.5 7.5 9.5 7.5 13.5a7.5 7.5 0 01-15 0C10.5 16.5 13.5 12.5 18 7z" fill="#0b1f3a"/></svg><span>Mon Vidangeur</span><span class="vh">, accueil</span></a><nav aria-label="Menu principal"><ul class="menu">
+<li><a href="/vidange-fosse-septique/">Vidange</a></li>
+<li><a href="/controle-spanc/">Contrôle SPANC</a></li>
+<li><a href="/guides/">Guides</a></li>
+<li><a href="/urgence/" class="nav-urgence">Urgence</a></li>
+<li class="nav-menu"><a href="/extension-fosse-en-vue/#menu">Menu</a></li>
+</ul></nav></header>
+<main id="contenu" tabindex="-1"><nav aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › <span aria-current="page">Extension Fosse en vue</span></nav>
+<h1>Fosse en vue : repérez les maisons en fosse septique dans les annonces</h1>
+<p class="bref"><strong>En bref.</strong> Fosse en vue est une extension gratuite pour Firefox et Microsoft Edge. Sur une annonce immobilière, elle repère les mentions « fosse septique », « assainissement individuel » ou « non raccordé au tout-à-l'égout » et affiche un petit encadré : <strong>3 questions à poser au vendeur</strong>, le rappel des règles de la vente et un lien vers notre <a href="/guides/checklist-vente-achat-maison-fosse-septique/">checklist vente ou achat</a>. L'analyse se fait dans votre navigateur : aucune donnée n'est envoyée.</p>
+
+<p><img src="/extension-fosse-en-vue/icone-128.png" width="128" height="128" alt="Icône de l'extension Fosse en vue : une maison et une loupe" loading="lazy"></p>
+
+<h2 id="ce-qu-elle-fait">Ce que fait l'extension</h2>
+<ol>
+<li>Elle ne s'active que sur 18 sites d'annonces immobilières (Leboncoin, SeLoger, Bien'ici, PAP, Logic-Immo, Ouest-France Immo, Figaro Immobilier, ParuVendu, Superimmo, Green-Acres, Century 21, Orpi, Laforêt, IAD, Safti, Capifrance, Immobilier.notaires.fr, AVendreALouer).</li>
+<li>Elle lit le texte de la page affichée et cherche une mention d'assainissement individuel : fosse septique, fosse toutes eaux, microstation, assainissement non collectif, individuel ou autonome, « non raccordé au tout-à-l'égout », SPANC.</li>
+<li>Si elle en trouve une, un encadré discret apparaît en bas de l'écran. Vous le fermez d'un clic.</li>
+</ol>
+
+<h2 id="questions">Les 3 questions de l'encadré</h2>
+<ol>
+<li>Avez-vous le rapport du dernier contrôle SPANC ? De quelle date est-il, et quelle est sa conclusion ?</li>
+<li>Quand a eu lieu la dernière vidange ? Avez-vous le bordereau du vidangeur agréé ?</li>
+<li>Quel type d'installation (fosse toutes eaux, microstation, épandage) ? Des travaux ont-ils été demandés ?</li>
+</ol>
+<p class="carte"><strong>Le rappel affiché.</strong> Le rapport du contrôle SPANC doit dater de moins de 3 ans à la signature de l'acte (Code de la santé publique, art. L1331-11-1). S'il conclut à une non-conformité, l'acheteur fait réaliser les travaux au plus tard 1 an après la vente (Code de la construction et de l'habitation, art. L271-4). Pour tout le reste : <a href="/guides/checklist-vente-achat-maison-fosse-septique/">la checklist vente ou achat d'une maison avec fosse septique</a> et le guide <a href="/guides/acheter-maison-assainissement-non-conforme/">acheter une maison avec un assainissement non conforme</a>.</p>
+
+<h2 id="vie-privee">Vie privée : rien ne sort de votre navigateur</h2>
+<ul>
+<li>Aucune requête réseau : l'extension ne contacte aucun serveur, pas même le nôtre.</li>
+<li>Aucun stockage, aucun compte, aucun traceur, aucune publicité.</li>
+<li>Aucune permission en dehors des 18 sites d'annonces listés ci-dessus.</li>
+<li>Le seul lien de l'encadré mène à notre checklist ; il porte le repère <code>?o=extension</code>, qui nous permet de compter les visites venues de l'extension, sans aucune donnée personnelle.</li>
+</ul>
+
+<h2 id="installer">Installer l'extension</h2>
+<p>La publication sur les boutiques officielles (addons.mozilla.org et Microsoft Edge Add-ons) est en préparation. En attendant, vous pouvez l'installer à la main :</p>
+<ul>
+<li><strong>Microsoft Edge</strong> : <a href="/extension-fosse-en-vue/fosse-en-vue-edge-1.0.0.zip" data-evt-telechargement="extension_edge" download>télécharger le paquet Edge (zip, 19 Ko)</a>, puis décompressez-le. Ouvrez <code>edge://extensions</code>, activez le « Mode développeur », cliquez sur « Charger l'extension décompressée » et choisissez le dossier.</li>
+<li><strong>Firefox</strong> : <a href="/extension-fosse-en-vue/fosse-en-vue-firefox-1.0.0.zip" data-evt-telechargement="extension_firefox" download>télécharger le paquet Firefox (zip, 19 Ko)</a>. Ouvrez <code>about:debugging#/runtime/this-firefox</code>, cliquez sur « Charger un module complémentaire temporaire » et choisissez le fichier zip. Firefox retire ce type d'installation à sa fermeture : la version de addons.mozilla.org la remplacera.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Code de la santé publique, art. L1331-11-1 — <a rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043975559">Lire sur Légifrance</a> (consulté le 09/12/2026)</li>
+<li>Code de la construction et de l'habitation, art. L271-4 (I 8° et II) — <a rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049398848">Lire sur Légifrance</a> (consulté le 09/12/2026)</li>
+<li>Service-public.gouv.fr — Diagnostic immobilier : assainissement (F31685) — <a rel="noopener" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31685">Lire sur Service-public.gouv.fr</a> (consulté le 09/12/2026)</li>
+</ul>
+<p>Dernière mise à jour de la page : 09/12/2026.</p>
+
+</main>
+<footer class="pied"><div>
+<p>Mon Vidangeur est un site d'information indépendant, ce n'est pas un service public. <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Données personnelles et cookies</a></p>
+<p>Vidange de fosse septique par commune : <a href="/vidange-fosse-septique/oise/">Oise</a></p>
+<p>Ni publicité, ni cookie de mesure, ni envoi de vos saisies. Seul l'hébergeur dépose un cookie technique. Statistiques de visite anonymes, sur notre propre hébergement : <a href="/confidentialite/#mesure-audience">vous y opposer</a>.</p>
+<p>Données : relevé des tarifs et services SPANC de l'Oise et de l'Eure, mis à jour le 13/11/2026.</p>
+<nav id="menu" aria-label="Menu (pied de page)"><a href="/">Accueil</a> <a href="/vidange-fosse-septique/">Vidange</a> <a href="/controle-spanc/">Contrôle SPANC</a> <a href="/guides/">Guides</a> <a href="/urgence/">Urgence</a></nav>
+</div></footer>
+<script src="/assets/mesure.js" data-matomo="https://stats.monvidangeur.fr/" data-site="1" defer></script>
+</body>
+</html>

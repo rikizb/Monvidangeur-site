@@ -7,7 +7,7 @@
 
   var OPPOSITION = "mv_mesure_opposition";
 
-  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"]},"revendication":{"lien":["fiche"],"mail":["page"]},"scan":{"verdict":["trouve","expire","non_trouve"],"fiche":[null]}};
+  var LISTE = {"simulateur":{"demarre":[null],"verdict":["A_non","A_sans_date","A_valable","A_expire"],"departement":["60","27"]},"contact":{"tel":["simulateur","page"],"mail":["simulateur","page"],"site_spanc":["simulateur"],"page_contact":["simulateur"]},"contact-vidangeur":{"tel":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"mail":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"site":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"],"liste":["accueil","recherche","commune","departement","spanc","liste","fiche","scan"]},"revendication":{"lien":["fiche"],"mail":["page"]},"scan":{"verdict":["trouve","expire","non_trouve"],"fiche":[null]},"telechargement":{"extension_edge":[null],"extension_firefox":[null]}};
 
   function oppose() { return document.cookie.split(/;\s*/).indexOf(OPPOSITION + "=1") >= 0; }
   function ecrireOpposition(actif) {
@@ -74,7 +74,7 @@
       if (!a) return;
       var href = a.getAttribute("href"), dansSimu = !!(simu && simu.contains(a)), lieu = dansSimu ? "simulateur" : "page";
       var actionDl = a.getAttribute("data-evt-telechargement");
-      if (actionDl) return void suivre("telechargement", actionDl, location.pathname);
+      if (actionDl) return void suivre("telechargement", actionDl);
       var actionScan = a.getAttribute("data-evt-scan");
       if (actionScan) return void suivre("scan", actionScan);
       var actionRev = a.getAttribute("data-rev-action");

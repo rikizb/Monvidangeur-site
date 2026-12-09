@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Le Fil des agréments · Mon Vidangeur</title>
+  <subtitle>Changements datés et sourcés des listes préfectorales de vidangeurs agréés (Oise, Eure, Somme). Site indépendant, non officiel : la préfecture fait foi.</subtitle>
+  <link rel="alternate" type="text/html" href="https://monvidangeur.fr/fil-des-agrements/"/>
+  <link rel="self" type="application/atom+xml" href="https://monvidangeur.fr/fil-des-agrements/feed.xml"/>
+  <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements</id>
+  <updated>2026-12-02T08:00:00+01:00</updated>
+  <author><name>Mon Vidangeur</name><uri>https://monvidangeur.fr/</uri></author>
+  <entry>
+    <title>Eure : la page officielle affiche une nouvelle date de mise à jour (16/11/2026)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#mention_modifiee-27-c802cc6e"/>
+    <link rel="related" href="https://www.eure.gouv.fr/actions-de-letat/environnement/eau-et-nature/eau/services-publics-deau-potable-et-dassainissement/assainissement-non-collectif-vidangeurs-agrees"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/mention_modifiee-27-c802cc6e</id>
+    <updated>2026-12-02T08:00:00+01:00</updated>
+    <category term="Eure"/>
+    <summary>Mention lue le 02/12/2026 : « Mis à jour le 16/11/2026 ». Lecture précédente, le 15/11/2026 : « Mis à jour le 07/08/2026 ». Source : https://www.eure.gouv.fr/actions-de-letat/environnement/eau-et-nature/eau/services-publics-deau-potable-et-dassainissement/assainissement-non-collectif-vidangeurs-agrees (lue le 02/12/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/eure/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Eure : le lien de la liste préfectorale ne répond plus (HTTP 404)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#liste_introuvable-27-c083c1e5"/>
+    <link rel="related" href="https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/liste_introuvable-27-c083c1e5</id>
+    <updated>2026-12-02T08:00:00+01:00</updated>
+    <category term="Eure"/>
+    <summary>Le fichier de la liste (lien lu le 29/10/2026 dans le premier relevé) répond HTTP 404 le 02/12/2026. La page officielle lue le même jour ne contient plus de lien vers une liste de vidangeurs. Source : https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf (lue le 02/12/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/eure/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Oise : la liste préfectorale a 90 jours sans mise à jour</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#seuil_90j-60-82b017c3"/>
+    <link rel="related" href="https://www.oise.gouv.fr/contenu/telechargement/95687/687123/file/Liste_vidangeurs_pour_site_prefecture.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/seuil_90j-60-82b017c3</id>
+    <updated>2026-11-22T08:00:00+01:00</updated>
+    <category term="Oise"/>
+    <summary>La liste datée du 24/08/2026 atteint 90 jours le 22/11/2026 (seuil de fraîcheur indiqué sur nos pages). Source : https://www.oise.gouv.fr/contenu/telechargement/95687/687123/file/Liste_vidangeurs_pour_site_prefecture.pdf (lue le 22/11/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/oise/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Somme : date de fin de validité publiée atteinte pour l'agrément n° 80-644-10-010 (MAYOLLE ASSAINISSEMENT)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#echeance_atteinte-80-792a5d45"/>
+    <link rel="related" href="https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/echeance_atteinte-80-792a5d45</id>
+    <updated>2026-11-16T08:00:00+01:00</updated>
+    <category term="Somme"/>
+    <summary>La liste datée du 25/06/2026 indique pour MAYOLLE ASSAINISSEMENT (Proyart) une fin de validité au 16/11/2026. Un renouvellement éventuel n'apparaîtra qu'à la prochaine mise à jour de la liste par la préfecture. Source : https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf (lue le 28/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/somme/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Somme : date de fin de validité publiée atteinte pour l'agrément n° 80-076-16-002 (SARL AGRI VIMEU)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#echeance_atteinte-80-50e29e94"/>
+    <link rel="related" href="https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/echeance_atteinte-80-50e29e94</id>
+    <updated>2026-11-08T08:00:00+01:00</updated>
+    <category term="Somme"/>
+    <summary>La liste datée du 25/06/2026 indique pour SARL AGRI VIMEU (Behen) une fin de validité au 08/11/2026. Un renouvellement éventuel n'apparaîtra qu'à la prochaine mise à jour de la liste par la préfecture. Source : https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf (lue le 28/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/somme/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Somme : date de fin de validité publiée atteinte pour l'agrément n° 80-688-11-047 (BOULENGER Frédéric)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#echeance_atteinte-80-454b2d63"/>
+    <link rel="related" href="https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/echeance_atteinte-80-454b2d63</id>
+    <updated>2026-11-08T08:00:00+01:00</updated>
+    <category term="Somme"/>
+    <summary>La liste datée du 25/06/2026 indique pour BOULENGER Frédéric (Rue) une fin de validité au 08/11/2026. Un renouvellement éventuel n'apparaîtra qu'à la prochaine mise à jour de la liste par la préfecture. Source : https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf (lue le 28/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/somme/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Eure : la liste préfectorale a 90 jours sans mise à jour</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#seuil_90j-27-33233947"/>
+    <link rel="related" href="https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/seuil_90j-27-33233947</id>
+    <updated>2026-11-05T08:00:00+01:00</updated>
+    <category term="Eure"/>
+    <summary>La liste datée du 07/08/2026 atteint 90 jours le 05/11/2026 (seuil de fraîcheur indiqué sur nos pages). Source : https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf (lue le 05/11/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/eure/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Somme : premier relevé de la liste préfectorale (58 agréments)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#releve_initial-80-230f9fcb"/>
+    <link rel="related" href="https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/releve_initial-80-230f9fcb</id>
+    <updated>2026-10-30T08:00:00+01:00</updated>
+    <category term="Somme"/>
+    <summary>Liste des vidangeurs agréés de la préfecture de la Somme datée du 25/06/2026 (127 jours à la date du relevé), lue le 30/10/2026 : 58 numéros d'agrément. Empreinte sha256 du fichier : 1413e2034481… Source : https://www.somme.gouv.fr/contenu/telechargement/56574/370071/file/2026_06_25_liste_80_vidangeurs_agrees.pdf (lue le 30/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/somme/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Oise : premier relevé de la liste préfectorale (53 agréments)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#releve_initial-60-f0079748"/>
+    <link rel="related" href="https://www.oise.gouv.fr/contenu/telechargement/95687/687123/file/Liste_vidangeurs_pour_site_prefecture.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/releve_initial-60-f0079748</id>
+    <updated>2026-10-29T08:00:00+01:00</updated>
+    <category term="Oise"/>
+    <summary>Liste des vidangeurs agréés de la préfecture de l'Oise datée du 24/08/2026 (66 jours à la date du relevé), lue le 29/10/2026 : 53 numéros d'agrément. Empreinte sha256 du fichier : 49f69a5395be… Source : https://www.oise.gouv.fr/contenu/telechargement/95687/687123/file/Liste_vidangeurs_pour_site_prefecture.pdf (lue le 29/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/oise/?o=rss</summary>
+  </entry>
+  <entry>
+    <title>Eure : premier relevé de la liste préfectorale (57 agréments)</title>
+    <link rel="alternate" href="https://monvidangeur.fr/fil-des-agrements/?o=rss#releve_initial-27-fa490e80"/>
+    <link rel="related" href="https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf"/>
+    <id>tag:monvidangeur.fr,2026-12-09:fil-des-agrements/releve_initial-27-fa490e80</id>
+    <updated>2026-10-29T08:00:00+01:00</updated>
+    <category term="Eure"/>
+    <summary>Liste des vidangeurs agréés de la préfecture de l'Eure datée du 07/08/2026 (83 jours à la date du relevé), lue le 29/10/2026 : 57 numéros d'agrément. Empreinte sha256 du fichier : cd1377dfdeac… Source : https://www.eure.gouv.fr/contenu/telechargement/46264/293312/file/Tab%20vidangeurs-M%C3%A0J%20aout%202026.pdf (lue le 29/10/2026). Liste à jour : https://monvidangeur.fr/vidangeurs-agrees/eure/?o=rss</summary>
+  </entry>
+</feed>

@@ -98,9 +98,13 @@
     _paq.push(["setSiteId", ID_SITE]);
     _paq.push(["trackPageView"]);
     evenements();
-    var s = document.createElement("script");
-    s.async = true; s.src = URL_MATOMO + "matomo.js";
-    document.head.appendChild(s);
+
+    function charger() {
+      var s = document.createElement("script");
+      s.async = true; s.src = URL_MATOMO + "matomo.js";
+      document.head.appendChild(s);
+    }
+    if (document.readyState === "complete") charger(); else window.addEventListener("load", charger);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();

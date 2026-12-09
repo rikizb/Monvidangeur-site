@@ -93,6 +93,9 @@ ExpiresByType application/pdf "access plus 1 day"
 #    Police (assets/fonts/public-sans-sub.woff2, fichier non versionné mais modifié très rarement) : 30 jours.
 #    Si la police change un jour : changer aussi son nom de fichier (preload de base.njk et @font-face de base.css).
 ExpiresByType font/woff2 "access plus 30 days"
+#    Images (assets/img/*.webp, fichiers non versionnés, modifiés très rarement) : 30 jours (O4 vitesse, 09/12/2026).
+#    Si une image change un jour : changer aussi son nom de fichier (src/srcset des gabarits).
+ExpiresByType image/webp "access plus 30 days"
 </IfModule>
 <IfModule mod_headers.c>
 <FilesMatch "\.html$">

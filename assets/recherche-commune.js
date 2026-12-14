@@ -43,7 +43,7 @@
   }
   function blocVid(d, code) {
     var sec = el("section", "", { "class": "vid-proche", "data-vid-page": "recherche", "aria-labelledby": "vid-titre-recherche" });
-    sec.appendChild(el("h2", "Vidangeurs agréés près de chez vous", { id: "vid-titre-recherche" }));
+    sec.appendChild(el("h2", "Liste officielle des vidangeurs agréés (préfecture)", { id: "vid-titre-recherche" }));
     var intro = el("p", "", { "class": "vid-intro" });
     intro.appendChild(document.createTextNode(d.nb + " entreprises agréées par la préfecture " + d.de + ", d'après la liste mise à jour le " + d.date + ". L'ordre est alphabétique uniquement."));
     sec.appendChild(intro);

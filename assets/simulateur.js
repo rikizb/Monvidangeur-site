@@ -1,4 +1,4 @@
-import { normaliser, chercher, resoudreCommune, etatSpanc, etatTarif, validite, blocIssue, indexer, isoVersDate, mailGenerique } from "./simulateur-logique.js";
+import { normaliser, chercher, correspondanceExacte, resoudreCommune, etatSpanc, etatTarif, validite, blocIssue, indexer, isoVersDate, mailGenerique } from "./simulateur-logique.js";
 
 const racine = document.getElementById("simulateur-vente");
 const CFG = JSON.parse(document.getElementById("simulateur-config").textContent);
@@ -43,8 +43,8 @@ function proposer() {
   const res = chercher(IDX.index, v);
   if (!res.length) {
     msg.innerHTML = /^\d{2}/.test(v.trim()) && !CFG.departements.some((d) => v.trim().startsWith(d))
-      ? "Pour l'instant, le simulateur couvre l'Oise et l'Eure. Pour trouver le SPANC d'une autre commune, demandez à votre mairie."
-      : "Nous ne trouvons pas cette commune. Vérifiez l'orthographe ou essayez le code postal. Pour l'instant, le simulateur couvre l'Oise et l'Eure.";
+      ? "Le simulateur couvre l'Oise, l'Eure et la Somme. Pour trouver le SPANC d'une autre commune, demandez à votre mairie."
+      : "Nous ne trouvons pas cette commune. Vérifiez l'orthographe ou essayez le code postal. Le simulateur couvre l'Oise, l'Eure et la Somme.";
     return;
   }
   for (const c of res) {
@@ -71,9 +71,10 @@ function preremplir() {
   const champ = q("#simu-commune");
   if (!v || champ.value.trim() || etat.commune) return;
   champ.value = v.slice(0, 80);
-  const res = chercher(IDX.index, champ.value), n = normaliser(champ.value);
-  const exacts = res.filter((c) => c.nom_normalise_ui === n);
-  if (exacts.length === 1) choisir(exacts[0]); else if (res.length === 1) choisir(res[0]); else proposer();
+
+  const c = correspondanceExacte(IDX.index, champ.value);
+  if (c) choisir(c);
+  else { proposer(); const msg = q("[data-msg-commune]"); if (q("#simu-suggestions").children.length && !msg.textContent) msg.textContent = "Choisissez votre commune dans la liste. Le simulateur couvre l'Oise, l'Eure et la Somme."; }
 }
 
 function evaluerCourant() {

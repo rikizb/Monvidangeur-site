@@ -20,6 +20,19 @@ export function chercher(index, saisie, max = 8) {
   return res.slice(0, max);
 }
 
+export function correspondanceExacte(index, saisie) {
+  const brut = String(saisie || "");
+  const cpm = brut.match(/\b(\d{5})\b/), cp = cpm ? cpm[1] : null;
+  const n = normaliser(brut.replace(/\b\d{5}\b/, " ").replace(/[()]/g, " "));
+  let res = index;
+  if (cp) res = res.filter((c) => c.codes_postaux.includes(cp));
+  if (n) res = res.filter((c) => c.nom_normalise_ui === n);
+  else if (!cp) return null;
+  const pleins = res.filter((c) => c.statut === "commune");
+  const uniques = pleins.length ? pleins : res;
+  return uniques.length === 1 ? uniques[0] : null;
+}
+
 export function resoudreCommune(c, parInsee) {
   if (!c) return { etat: "H" };
   if ((c.statut === "commune_deleguee" || c.statut === "commune_associee") && c.code_commune_parent) {
